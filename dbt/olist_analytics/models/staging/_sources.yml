@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: olist
+    description: "Dados brutos do e-commerce Olist"
+    schema: raw
+
+    tables:
+      - name: olist_orders_dataset
+        description: "Tabela original de pedidos"
+
+        columns:
+          - name: order_id
+            data_tests:
+              - unique
+              - not_null
+
+          - name: customer_id
+            data_tests:
+              - not_null
+
+      - name: olist_customers_dataset
+        description: "Dados originais dos clientes da Olist"
+
+        columns:
+          - name: customer_id
+            data_tests:
+              - unique
+              - not_null
+
+          - name: customer_unique_id
+            data_tests:
+              - not_null
