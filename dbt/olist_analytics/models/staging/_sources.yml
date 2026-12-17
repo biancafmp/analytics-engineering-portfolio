@@ -31,3 +31,45 @@ sources:
           - name: customer_unique_id
             data_tests:
               - not_null
+          
+      - name: olist_products_dataset
+        description: "Dados originais dos produtos da Olist."
+
+        columns:
+          - name: product_id
+            description: "Identificador único do produto."
+            data_tests:
+              - unique
+              - not_null
+      
+      - name: olist_order_items_dataset
+        description: "Itens associados aos pedidos da Olist."
+
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+
+          - name: order_item_id
+            data_tests:
+              - not_null
+
+          - name: product_id
+            data_tests:
+              - not_null
+      
+      - name: olist_order_payments_dataset
+        description: "Pagamentos realizados nos pedidos da Olist."
+
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+
+          - name: payment_sequential
+            data_tests:
+              - not_null
+
+          - name: payment_value
+            data_tests:
+              - not_null

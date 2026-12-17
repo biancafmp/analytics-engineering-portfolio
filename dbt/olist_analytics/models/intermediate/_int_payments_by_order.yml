@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_payments_by_order
+    description: "Pagamentos consolidados por pedido."
+
+    columns:
+      - name: order_id
+        description: "Identificador único do pedido."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_payment_value
+        description: "Valor total dos pagamentos do pedido."
+        data_tests:
+          - not_null
+
+      - name: payment_count
+        description: "Quantidade de registros de pagamento."
+        data_tests:
+          - not_null
+
+      - name: max_installments
+        description: "Maior quantidade de parcelas registrada."

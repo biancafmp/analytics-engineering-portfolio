@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Produtos da Olist com atributos padronizados."
+
+    columns:
+      - name: product_id
+        description: "Identificador único do produto."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: weight_g
+        description: "Peso do produto em gramas."
+
+      - name: length_cm
+        description: "Comprimento do produto em centímetros."
+
+      - name: height_cm
+        description: "Altura do produto em centímetros."
+
+      - name: width_cm
+        description: "Largura do produto em centímetros."

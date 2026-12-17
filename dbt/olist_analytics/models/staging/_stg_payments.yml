@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: "Pagamentos dos pedidos da Olist padronizados."
+
+    columns:
+      - name: order_id
+        description: "Identificador do pedido."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: payment_sequential
+        description: "Sequência do pagamento dentro do pedido."
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: "Forma de pagamento."
+        data_tests:
+          - not_null
+
+      - name: payment_value
+        description: "Valor monetário do pagamento."
+        data_tests:
+          - not_null
