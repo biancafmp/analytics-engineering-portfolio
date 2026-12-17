@@ -1,0 +1,26 @@
+# Dados brutos
+data/raw/*
+!data/raw/.gitkeep
+
+# Bancos locais
+*.duckdb
+*.duckdb.wal
+
+# Ambientes Python
+.venv/
+venv/
+.env
+.env.*
+
+# Arquivos temporários Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Arquivos gerados pelo dbt
+**/target/
+**/dbt_packages/
+**/logs/
+
+# Configurações locais do editor
+.vscode/
