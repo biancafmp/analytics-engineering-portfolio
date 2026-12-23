@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: mart_products_analysis
+    description: >
+      Tabela analítica de produtos comercializados no Olist.
+
+      Granularidade: uma linha por item do pedido,
+      identificada por order_id e order_item_id.
+
+      Contém informações de produtos, categorias,
+      localização do cliente e valores dos itens.
+
+      Categorias não identificadas são representadas
+      por 'sem_categoria'.
+
+      Os valores de pagamento dos pedidos não são
+      incluídos para evitar duplicações financeiras.
+
+    columns:
+
+      - name: order_id
+        description: Identificador do pedido.
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        description: Identificador sequencial do item no pedido.
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: Identificador do produto.
+        data_tests:
+          - not_null
+
+      - name: seller_id
+        description: Identificador do vendedor.
+
+      - name: category_name
+        description: >
+          Categoria do produto.
+          Valores ausentes são classificados como
+          sem_categoria.
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Status registrado do pedido.
+
+      - name: order_month
+        description: Mês de realização da compra.
+
+      - name: customer_state
+        description: Estado do cliente.
+
+      - name: customer_city
+        description: Cidade do cliente.
+
+      - name: item_price
+        description: Preço registrado do item.
+
+      - name: freight_value
+        description: Valor do frete associado ao item.
+
+      - name: item_total_value
+        description: Soma do preço do item e do frete.

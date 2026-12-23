@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: mart_delivery_analysis
+    description: >
+      Tabela analítica de entregas do Olist.
+      Granularidade: uma linha por pedido.
+
+      O atraso é identificado quando a data efetiva
+      de entrega é posterior à data estimada,
+      considerando apenas a data de calendário.
+
+      Pedidos sem informações suficientes
+      permanecem sem classificação.
+
+    columns:
+
+      - name: order_id
+        description: Identificador único do pedido.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Identificador do cliente.
+        data_tests:
+          - not_null
+
+      - name: customer_city
+        description: Cidade de destino.
+
+      - name: destination_state
+        description: Estado de destino.
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Status registrado do pedido.
+        data_tests:
+          - not_null
+
+      - name: purchased_at
+        description: Data e hora da compra.
+
+      - name: delivered_to_carrier_at
+        description: Data de entrega à transportadora.
+
+      - name: delivered_to_customer_at
+        description: Data efetiva de entrega ao cliente.
+
+      - name: estimated_delivery_at
+        description: Data estimada de entrega.
+
+      - name: order_month
+        description: Mês de realização da compra.
+
+      - name: delivery_days
+        description: >
+          Diferença em dias entre compra e entrega,
+          calculada para pedidos entregues
+          com as datas necessárias disponíveis.
+
+      - name: is_late_delivery
+        description: >
+          TRUE para entregas após a data estimada.
+          FALSE para entregas dentro do prazo.
+          NULL quando não é possível classificar.

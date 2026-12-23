@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: mart_orders_kpis
+    description: >
+      Indicadores globais dos pedidos do Olist.
+      Granularidade: uma única linha para toda
+      a base histórica.
+
+      Os pagamentos registrados não representam
+      necessariamente receita reconhecida.
+
+    columns:
+      - name: total_orders
+        description: Quantidade total de pedidos.
+        data_tests:
+          - not_null
+
+      - name: delivered_orders
+        description: Pedidos com status delivered.
+        data_tests:
+          - not_null
+
+      - name: canceled_orders
+        description: Pedidos com status canceled.
+        data_tests:
+          - not_null
+
+      - name: delivery_rate
+        description: Percentual de pedidos com status delivered.
+
+      - name: cancellation_rate
+        description: Percentual de pedidos cancelados.
+
+      - name: recorded_payments
+        description: Total dos pagamentos registrados.
+
+      - name: average_payment_per_order
+        description: >
+          Pagamentos registrados divididos pela

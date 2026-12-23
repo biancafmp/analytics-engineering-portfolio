@@ -24,3 +24,6 @@ __pycache__/
 
 # Configurações locais do editor
 .vscode/
+# Dados exportados para analise
+data/exports/*
+!data/exports/.gitkeep

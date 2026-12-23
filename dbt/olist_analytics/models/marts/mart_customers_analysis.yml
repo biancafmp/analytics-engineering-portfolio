@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: mart_customers_analysis
+    description: >
+      Tabela analítica de pedidos e localização dos clientes.
+      Granularidade: uma linha por pedido.
+      Os pagamentos representam valores registrados,
+      não necessariamente receita reconhecida.
+
+    columns:
+
+      - name: order_id
+        description: Identificador único do pedido.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Identificador do cliente associado ao pedido.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: customer_unique_id
+        description: Identificador persistente do cliente.
+
+      - name: customer_city
+        description: Cidade do cliente.
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        description: Estado do cliente.
+        data_tests:
+          - not_null
+
+      - name: order_month
+        description: Mês de realização da compra.
+
+      - name: order_status
+        description: Status registrado do pedido.
+
+      - name: total_payment_value
+        description: >
+          Valor total dos pagamentos registrados
+          para o pedido.

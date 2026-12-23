@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_orders_monthly
+    description: >
+      Indicadores mensais dos pedidos do Olist.
+      Granularidade: uma linha por mês de compra
+      e status do pedido.
+
+      Os valores de pagamentos e de itens com frete
+      são apresentados separadamente devido às
+      divergências financeiras identificadas na origem.
+
+    columns:
+      - name: order_month
+        description: Mês de realização do pedido.
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Status do pedido.
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        description: Quantidade de pedidos no mês e status.
+        data_tests:
+          - not_null
+
+      - name: orders_with_payment
+        description: Quantidade de pedidos com valor de pagamento não nulo.
+
+      - name: total_payments
+        description: Soma dos pagamentos registrados.
+
+      - name: total_products
+        description: Soma dos preços dos itens.
+
+      - name: total_freight
+        description: Soma dos valores de frete.
+
+      - name: total_items_with_freight
+        description: Soma dos preços dos itens e fretes.

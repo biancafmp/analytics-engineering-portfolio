@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: >
+      Dimensão de produtos do Olist.
+      Granularidade: uma linha por product_id.
+
+    columns:
+      - name: product_id
+        description: Identificador único do produto.
+        data_tests:
+          - not_null
+          - unique

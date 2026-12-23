@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Dimensão de clientes do Olist.
+      Granularidade: uma linha por customer_id.
+
+    columns:
+      - name: customer_id
+        description: Identificador do cliente associado ao pedido.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_unique_id
+        description: Identificador utilizado para reconhecer o mesmo cliente entre compras.
+        data_tests:
+          - not_null
+
+      - name: zip_code_prefix
+        description: Prefixo do CEP do cliente.
+
+      - name: customer_city
+        description: Cidade do cliente.
+
+      - name: customer_state
+        description: Estado do cliente.

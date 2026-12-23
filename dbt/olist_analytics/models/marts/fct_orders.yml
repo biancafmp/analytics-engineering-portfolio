@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Tabela fato de pedidos do Olist.
+      Granularidade: uma linha por order_id.
+      Contém informações do pedido e pagamentos agregados.
+
+    columns:
+      - name: order_id
+        description: Identificador único do pedido.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Identificador do cliente associado ao pedido.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: order_status
+        description: Status do pedido.
+
+      - name: purchased_at
+        description: Data e hora da realização do pedido.
+
+      - name: total_payment_value
+        description: Valor total registrado nos pagamentos do pedido.
+
+      - name: payment_count
+        description: Quantidade de registros de pagamento associados ao pedido.
+
+      - name: max_installments
+        description: Maior quantidade de parcelas registrada entre os pagamentos do pedido.
